@@ -1,0 +1,21 @@
+<div class="card shadow-sm p-4">
+  <h4 class="text-primary">Agregar Nueva Tarea</h4>
+  <app-formulario-tarea (enviar_item)="procesar_nueva_tarea($event)"></app-formulario-tarea>
+</div>
+
+<div class="mt-4">
+  <h4 class="mb-3">Listado de Tareas con Votos</h4>
+  
+  <div *ngFor="let item of (lista_items$ | async)" class="alert alert-light border d-flex justify-content-between">
+    <div>
+      <span class="fw-bold">{{ item.nombre }}</span>
+      <span class="badge bg-info ms-2">Votos: {{ item.votos }}</span>
+    </div>
+
+    <div class="btn-group">
+      <button (click)="sumar_voto(item.id)" class="btn btn-outline-success">+</button>
+      <button (click)="restar_voto(item.id)" class="btn btn-outline-warning">-</button>
+      <button (click)="eliminar(item.id)" class="btn btn-outline-danger">Borrar</button>
+    </div>
+  </div>
+</div>

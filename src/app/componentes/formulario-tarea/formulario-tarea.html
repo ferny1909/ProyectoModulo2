@@ -1,0 +1,42 @@
+<form [formGroup]="mi_formulario" (ngSubmit)="enviar_datos()" class="p-3 border rounded bg-light">
+  
+  <div class="mb-3">
+    <label class="form-label fw-bold">Nombre de la Tarea:</label>
+    <input 
+      type="text" 
+      formControlName="nombre_tarea" 
+      class="form-control" 
+      [class.is-invalid]="mi_formulario.get('nombre_tarea')?.invalid && mi_formulario.get('nombre_tarea')?.touched"
+      placeholder="Ej. Estudiar para el examen">
+    
+    <div *ngIf="mi_formulario.get('nombre_tarea')?.touched" class="mt-1">
+      <small *ngIf="mi_formulario.get('nombre_tarea')?.hasError('required')" class="text-danger d-block">
+        * El nombre de la tarea es obligatorio.
+      </small>
+      <small *ngIf="mi_formulario.get('nombre_tarea')?.hasError('nombreProhibido')" class="text-danger d-block">
+        * No puedes usar palabras prohibidas en el nombre.
+      </small>
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label fw-bold">Categoría:</label>
+    <input 
+      type="text" 
+      formControlName="categoria" 
+      class="form-control" 
+      [class.is-invalid]="mi_formulario.get('categoria')?.invalid && mi_formulario.get('categoria')?.touched"
+      placeholder="Ej. Universidad">
+    
+    <div *ngIf="mi_formulario.get('categoria')?.touched && mi_formulario.get('categoria')?.hasError('required')">
+      <small class="text-danger">* Debes especificar una categoría.</small>
+    </div>
+  </div>
+
+  <button 
+    type="submit" 
+    class="btn btn-primary w-100" 
+    [disabled]="mi_formulario.invalid">
+    Agregar Tarea
+  </button>
+</form>
